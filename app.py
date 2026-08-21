@@ -1,4 +1,4 @@
-from flask import Flask, request, jsonify
+from flask import Flask, request, jsonify, render_template
 import mysql.connector
 from dotenv import load_dotenv
 import os
@@ -6,6 +6,9 @@ import os
 load_dotenv()
 
 app = Flask(__name__)
+@app.route("/")
+def home():
+    return render_template("index.html")
 
 
 def get_db_connection():
@@ -16,10 +19,6 @@ def get_db_connection():
         database=os.getenv("DB_NAME")
     )
 
-
-@app.route("/")
-def home():
-    return "Employee API is running successfully!"
 
 
 @app.route("/employees", methods=["GET"])
@@ -136,4 +135,4 @@ def delete_employee(employee_id):
     })
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(host="0.0.0.0", port=5000, debug=True)
